@@ -4,6 +4,8 @@ Columbia Business School, Blockchain and Cryptocurrencies, December 2026.
 
 A classroom demonstration for an authorized-medicine-trade proposal. All organizations, evidence and amounts are fictional. The application is not a financial service, compliance determination, payment rail or stablecoin issuer.
 
+[Open the demo](https://stable-medicine-demo.vyang44.chatgpt.site/) · [Watch the 32-second walkthrough](./STABLE-walkthrough.mp4)
+
 ## Demo
 
 Open the hosted dashboard or serve `dist/` locally. The three roles share one sample transaction:

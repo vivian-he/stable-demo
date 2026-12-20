@@ -1,13 +1,9 @@
-## 4. On-Chain Component (Arbitrum): Evidence Registry
+## 4. The STABLE smart contract on Arbitrum
 
-The STABLE classroom prototype demonstrates the audit and verification layer of the proposed settlement business. It includes a Solidity contract, StableEvidence, alongside a browser dashboard with importer, compliance reviewer and pharmaceutical receivables views. The contract registers opaque, salted commitments to fictional invoice evidence and records a single approval or rejection, a review commitment and timestamps. Only the designated reviewer wallet can write the records; events and public read methods enable third parties to independently inspect the recorded history. It rejects duplicate registrations and repeated review decisions.
+Which version of the invoice did the reviewer approve? We built StableEvidence to answer that question. In our demo, an importer submits a fictional $25,000 medicine invoice. A reviewer checks the shipping documents, the parties involved and the authorization for the payment route.
 
-Blockchain is useful here as a shared, independently inspectable record across organizations, rather than a replacement for off-chain due diligence. The prototype simulates the compliance oracle, banking participation and financial settlement; it does not determine legal eligibility, mint stablecoins, hold funds, transfer tokens or perform real settlement. In the proposed production business these would require authorized regulated counterparties, validated controls, formal legal review and separately implemented settlement infrastructure.
+The dashboard combines the invoice details with a random value to generate a digital fingerprint, or hash. Only the designated reviewer’s wallet can register that hash and record an approval or rejection. The contract timestamps both entries and prevents anyone from changing the decision. If someone later changes the invoice amount, a bank with the original random value can recalculate the hash and see that it no longer matches the record. The documents stay off-chain.
 
-Local EVM tests cover registration, approval, rejection, unauthorized callers, duplicate records, invalid digests, finality of review and rejection of native-token payments.
+We tested both approval and rejection on a local blockchain. The demo simulates compliance checks and payment. The contract records the reviewer’s decision but cannot verify the documents or move funds.
 
-Deployment network: Arbitrum Sepolia (subject to course acceptance).
-Contract address and Arbiscan link: pending wallet deployment.
-Code repository: pending GitHub publication.
-
-Suggested correction for sections 3.2 and 3.4: separate the proposed issuer and payment functionality from the STABLE evidence registry. The registry attests to decisions, but does not control a third-party issuer's minting, token transfers, freezes or redemption.
+Deployment to Arbitrum Sepolia remains pending, so there is no Arbiscan link yet.
