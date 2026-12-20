@@ -1,0 +1,167 @@
+{
+  "abi": [
+    {
+      "inputs": [],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "AlreadyRegistered",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidDigest",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "NotPending",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "Unauthorized",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "recordId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "invoiceDigest",
+          "type": "bytes32"
+        }
+      ],
+      "name": "Registered",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "bytes32",
+          "name": "recordId",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "bytes32",
+          "name": "reviewDigest",
+          "type": "bytes32"
+        },
+        {
+          "indexed": false,
+          "internalType": "enum StableEvidence.Status",
+          "name": "status",
+          "type": "uint8"
+        }
+      ],
+      "name": "Reviewed",
+      "type": "event"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "",
+          "type": "bytes32"
+        }
+      ],
+      "name": "records",
+      "outputs": [
+        {
+          "internalType": "bytes32",
+          "name": "invoiceDigest",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "reviewDigest",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "uint64",
+          "name": "registeredAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "uint64",
+          "name": "reviewedAt",
+          "type": "uint64"
+        },
+        {
+          "internalType": "enum StableEvidence.Status",
+          "name": "status",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "recordId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "invoiceDigest",
+          "type": "bytes32"
+        }
+      ],
+      "name": "register",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "bytes32",
+          "name": "recordId",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bytes32",
+          "name": "reviewDigest",
+          "type": "bytes32"
+        },
+        {
+          "internalType": "bool",
+          "name": "approved",
+          "type": "bool"
+        }
+      ],
+      "name": "review",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "reviewer",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x60a0604052348015600f57600080fd5b50336080526080516105a561003c6000396000818160e90152818161012e015261030001526105a56000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c806301e64725146100515780632f926732146100bc5780637e40f1e2146100d1578063a54044f8146100e4575b600080fd5b6100a261005f366004610466565b60006020819052908152604090208054600182015460029092015490919067ffffffffffffffff80821691600160401b810490911690600160801b900460ff1685565b6040516100b39594939291906104b7565b60405180910390f35b6100cf6100ca3660046104f4565b610123565b005b6100cf6100df366004610516565b6102f5565b61010b7f000000000000000000000000000000000000000000000000000000000000000081565b6040516001600160a01b0390911681526020016100b3565b336001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000161461016b576040516282b42960e81b815260040160405180910390fd5b811580610176575080155b1561019457604051633e78eb9360e01b815260040160405180910390fd5b60008083815260208190526040902060020154600160801b900460ff1660038111156101c2576101c261047f565b146101e057604051630ea075bf60e21b815260040160405180910390fd5b6040518060a001604052808281526020016000801b81526020014267ffffffffffffffff168152602001600067ffffffffffffffff1681526020016001600381111561022e5761022e61047f565b9052600083815260208181526040918290208351815590830151600182015590820151600282018054606085015167ffffffffffffffff908116600160401b026fffffffffffffffffffffffffffffffff19909216931692909217919091178082556080840151919060ff60801b1916600160801b8360038111156102b5576102b561047f565b0217905550506040518281528391507f8828766b1a3f99eda4bad24a0979129565597036bac9a94cdccd1d1e6ef17eb29060200160405180910390a25050565b336001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000161461033d576040516282b42960e81b815260040160405180910390fd5b8161035b57604051633e78eb9360e01b815260040160405180910390fd5b600083815260208190526040902060016002820154600160801b900460ff16600381111561038b5761038b61047f565b146103a957604051633ee3282d60e11b815260040160405180910390fd5b600181018390556002810180546fffffffffffffffff00000000000000001916600160401b4267ffffffffffffffff1602179055816103e95760036103ec565b60025b60028201805460ff60801b1916600160801b8360038111156104105761041061047f565b0217905550837f5fb2e92abf384f9f43b4992ac015e0d589a1ba566099d4194b044b18bb600963848360020160109054906101000a900460ff16604051610458929190610554565b60405180910390a250505050565b60006020828403121561047857600080fd5b5035919050565b634e487b7160e01b600052602160045260246000fd5b600481106104b357634e487b7160e01b600052602160045260246000fd5b9052565b8581526020810185905267ffffffffffffffff84811660408301528316606082015260a081016104ea6080830184610495565b9695505050505050565b6000806040838503121561050757600080fd5b50508035926020909101359150565b60008060006060848603121561052b57600080fd5b83359250602084013591506040840135801515811461054957600080fd5b809150509250925092565b828152604081016105686020830184610495565b939250505056fea2646970667358221220633c267d16404bd78e0590736d578f06e529b4f9f29cd2349dea49b33633622a64736f6c634300081e0033"
+}

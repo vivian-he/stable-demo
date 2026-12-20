@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import solc from 'solc';
+const source=fs.readFileSync('contracts/StableEvidence.sol','utf8');
+const result=JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources:{'StableEvidence.sol':{content:source}},settings:{evmVersion:'paris',optimizer:{enabled:true,runs:200},outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}}})));
+for(const issue of result.errors||[]) console.log(issue.formattedMessage);
+if(result.errors?.some(e=>e.severity==='error')) process.exit(1);
+const c=result.contracts['StableEvidence.sol'].StableEvidence;
+fs.mkdirSync('src',{recursive:true});
+fs.writeFileSync('src/contract.json',JSON.stringify({abi:c.abi,bytecode:'0x'+c.evm.bytecode.object},null,2));
+console.log('Compiled StableEvidence:',c.evm.bytecode.object.length/2,'bytes');

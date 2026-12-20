@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f7f9"><title>STABLE — Settlement Console</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="shell"><aside class="sidebar"><div class="brand"><span class="logo"><svg viewBox="0 0 30 30" fill="none"><path d="m5 11 10-6 10 6-10 6-10-6Zm0 8 10 6 10-6" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span>STABLE<small>Settlement console</small></span></div><div class="navlabel">VIEWS</div><nav><button class="nav" data-role="buyer"><svg
+  class="lucide lucide-files"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+  <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+  <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
+</svg>
+Importer requests</button><button class="nav" data-role="review"><svg
+  class="lucide lucide-list-checks"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+</svg>
+Compliance review</button><button class="nav" data-role="seller"><svg
+  class="lucide lucide-landmark"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 18v-7" />
+  <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" />
+  <path d="M14 18v-7" />
+  <path d="M18 18v-7" />
+  <path d="M3 22h18" />
+  <path d="M6 18v-7" />
+</svg>
+Pharma receivables</button></nav><div class="navlabel second">DEVELOPER</div><button class="nav" id="chain-nav"><svg
+  class="lucide lucide-blocks"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2" />
+  <rect x="14" y="2" width="8" height="8" rx="1" />
+</svg>
+On-chain registry</button><button class="nav" id="proof"><svg
+  class="lucide lucide-receipt-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 16H8" />
+  <path d="M14 8H8" />
+  <path d="M16 12H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+</svg>
+Contract test</button><div class="sidebar-foot"><div class="network"><span class="network-icon">A</span><div><b>Arbitrum Sepolia</b><small>Test network</small></div></div><small class="fine">Academic prototype · CBS</small></div></aside>
+<main><header class="topbar"><div class="crumb">Workspace <span>/</span> <b id="crumb">Compliance review</b></div><div class="topright"><span class="demo-tag"><em></em> Demo mode</span><button id="reset" class="ghost"><svg
+  class="lucide lucide-rotate-ccw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg>
+ Reset</button><div class="avatar">ST</div></div></header>
+<div class="page"><div class="intro"><div><div class="eyebrow">Medicine trade</div><h1 id="heading">Compliance review</h1><p id="subheading">Review supporting evidence and record the decision for a medicine invoice.</p></div><button class="primary" id="contextAction">View evidence</button></div>
+<section class="metrics"><div class="metric"><span>Invoice value <b>USD</b></span><strong>$25,000<span>.00</span></strong><small>Essential medicines</small></div><div class="metric"><span>Review completion</span><strong id="metricChecks">0<span> / 3</span></strong><div class="meter"><i id="meter"></i></div></div><div class="metric"><span>Payment status</span><strong class="metric-status" id="metricStatus">Pending review</strong><small>Settlement is simulated</small></div></section>
+<div class="content"><div class="left"><section class="panel"><div class="panel-heading"><div><h2>Invoice <span class="muted">#ST-2026-001</span></h2><p></p></div><span class="badge amber" id="invoiceBadge">Pending review</span></div><div class="parties"><div class="party"><span class="party-icon"><svg
+  class="lucide lucide-building-2"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 12h4" />
+  <path d="M10 8h4" />
+  <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+  <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" />
+  <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" />
+</svg>
+</span><div><small>IMPORTER</small><b>Meridian Medical Supply</b><span>Demo buyer</span></div></div><div class="party-arrow">→</div><div class="party"><span class="party-icon green"><svg
+  class="lucide lucide-hospital"
+  xmlns="http://www.w3.org/2000/svg"
+  width="18"
+  height="18"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v4" />
+  <path d="M14 21v-3a2 2 0 0 0-4 0v3" />
+  <path d="M14 9h-4" />
+  <path d="M18 11h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" />
+  <path d="M18 21V5a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16" />
+</svg>
+</span><div><small>EXPORTER</small><b>Aster Pharma</b><span>Demo seller</span></div></div></div></section>
+<section class="panel" id="rolePanel"></section></div>
+<div class="right"><section class="panel timeline"><div class="panel-heading"><div><h2>Settlement timeline</h2><p></p></div></div><div id="timeline"></div><div class="notice"><span>ⓘ</span><p>Money movement is simulated. The on-chain component records evidence and review decisions only.</p></div></section>
+<section class="panel chain" id="chainPanel"><div class="panel-heading"><div><div class="eyebrow chainlabel">BLOCKCHAIN EVIDENCE</div><h2>On-chain registry</h2></div><span class="badge gray" id="chainBadge">Not connected</span></div><p>Deploy or connect to the evidence registry on Arbitrum Sepolia. No payment funds are accepted by this contract.</p><div id="chainControls"></div><div id="chainMessage" role="status" aria-live="polite"></div><div id="chainLinks"></div></section></div></div>
+<footer>STABLE <span>·</span> Classroom demonstration <span>·</span> Fictional data only. Not a live payments or compliance service.</footer></div></main></div><dialog id="audit"><button class="secondary" id="close">Close</button><div id="report"></div></dialog><script src="app.js" defer></script></body></html>

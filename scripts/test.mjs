@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ganache from 'ganache';
+import {BrowserProvider,ContractFactory,id,ZeroHash} from 'ethers';
+const artifact=JSON.parse(fs.readFileSync('src/contract.json'));
+const rpc=ganache.provider({logging:{quiet:true},chain:{hardfork:'shanghai'}});
+try {
+  const p=new BrowserProvider(rpc), owner=await p.getSigner(0), stranger=await p.getSigner(1);
+  const c=await new ContractFactory(artifact.abi,artifact.bytecode,owner).deploy();
+  await c.waitForDeployment();
+  assert.equal(await c.reviewer(),await owner.getAddress());
+  const a=id('fictional-invoice-A'),b=id('fictional-invoice-B'),h=id('sample invoice commitment'),d=id('sample review commitment');
+  await assert.rejects(c.connect(stranger).register.staticCall(a,h));
+  await assert.rejects(c.register.staticCall(ZeroHash,h));
+  await assert.rejects(c.review.staticCall(a,d,true));
+  await (await c.register(a,h)).wait();
+  assert.equal((await c.records(a)).status,1n);
+  await assert.rejects(c.register.staticCall(a,h));
+  await assert.rejects(c.connect(stranger).review.staticCall(a,d,true));
+  await (await c.review(a,d,true)).wait();
+  const r=await c.records(a); assert.equal(r.status,2n); assert.equal(r.invoiceDigest,h); assert.equal(r.reviewDigest,d); assert.ok(r.reviewedAt>=r.registeredAt);
+  await assert.rejects(c.review.staticCall(a,d,false));
+  await (await c.register(b,h)).wait();
+  await (await c.review(b,d,false)).wait();
+  assert.equal((await c.records(b)).status,3n);
+  await assert.rejects(owner.estimateGas({to:await c.getAddress(),value:1n}));
+  const logs=await c.queryFilter(c.filters.Reviewed());
+  assert.equal(logs.length,2);
+  if(process.env.EXPORT_RUN)fs.writeFileSync('src/run.json',JSON.stringify({contract:await c.getAddress(),network:'Local Ganache EVM',records:logs.map(e=>({id:e.args[0],digest:e.args[1],status:Number(e.args[2]),block:e.blockNumber,tx:e.transactionHash}))},null,2));
+  console.log('PASS: reviewer access, invalid inputs, pending, approval, rejection, immutable review, timestamps, no funds.');
+} finally { await rpc.disconnect(); }
